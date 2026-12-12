@@ -1,0 +1,32 @@
+/* Technology: CSS. Purpose: modern responsive layout and styling for the dashboard. */
+:root {
+  --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+  --accent: #38bdf8; --ok: #22c55e; --bad: #ef4444; --border: #334155;
+}
+* { box-sizing: border-box; }
+[hidden] {display: none !important;}
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+.topbar h1 { margin: 0; font-size: 1.3rem; }
+.layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 24px; max-width: 1200px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.video-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000; border-radius: 10px; overflow: hidden; }
+.video-wrap video, .video-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+button { background: #334155; color: var(--text); border: 0; border-radius: 8px; padding: 10px 16px; font-size: 0.95rem; cursor: pointer; }
+button.primary { background: var(--accent); color: #082f49; font-weight: 600; }
+button:hover:not(:disabled) { filter: brightness(1.15); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.settings { margin-top: 12px; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+select { background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.emotion { font-size: 2.6rem; font-weight: 700; text-align: center; padding: 24px 0; color: var(--accent); }
+.status-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.status-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge-on { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
+.badge-off { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
+.badge-bad { background: rgba(239, 68, 68, 0.2); color: var(--bad); }
+.error { color: var(--bad); background: rgba(239, 68, 68, 0.1); border-radius: 8px; padding: 10px; margin: 12px 0 0; }
+.note { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; padding: 12px; } .emotion { font-size: 2rem; } }

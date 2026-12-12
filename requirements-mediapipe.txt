@@ -1,0 +1,6 @@
+# OPTIONAL: MediaPipe face detector.
+# The project works without it (it falls back to OpenCV Haar Cascades).
+# This code uses the classic `mediapipe.solutions` API, which exists only in
+# older MediaPipe releases (0.10.x up to about 0.10.21). Newer releases removed it,
+# and the code then simply falls back to OpenCV.
+mediapipe>=0.10.9,<0.10.22

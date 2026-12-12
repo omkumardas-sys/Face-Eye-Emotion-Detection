@@ -1,0 +1,14 @@
+# Core packages (versions are minimums; pip picks compatible newer versions)
+numpy>=1.26
+pandas>=2.0
+opencv-python>=4.8,<5
+scikit-learn>=1.3
+scikit-image>=0.22
+joblib>=1.3
+fastapi>=0.110
+hypercorn>=0.16
+python-multipart>=0.0.9
+pytest>=8.0
+# httpx is needed by FastAPI's TestClient (used in tests/test_api.py)
+httpx>=0.27
+# MediaPipe is OPTIONAL. See requirements-mediapipe.txt and README.

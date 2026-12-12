@@ -1,0 +1,156 @@
+{
+  "chosen_model": "linear",
+  "validation_source": "10% stratified split of Training",
+  "train_samples": 25838,
+  "validation": {
+    "samples": 2871,
+    "accuracy": 0.4162312783002438,
+    "precision_macro": 0.3590262987392728,
+    "recall_macro": 0.40057748376201374,
+    "f1_macro": 0.35724865103795883,
+    "confusion_matrix": [
+      [
+        106,
+        48,
+        32,
+        68,
+        54,
+        43,
+        48
+      ],
+      [
+        11,
+        19,
+        3,
+        5,
+        3,
+        1,
+        2
+      ],
+      [
+        43,
+        30,
+        81,
+        63,
+        52,
+        87,
+        54
+      ],
+      [
+        33,
+        30,
+        38,
+        490,
+        43,
+        47,
+        41
+      ],
+      [
+        56,
+        28,
+        62,
+        90,
+        126,
+        36,
+        85
+      ],
+      [
+        12,
+        16,
+        21,
+        37,
+        15,
+        191,
+        25
+      ],
+      [
+        40,
+        43,
+        40,
+        76,
+        59,
+        56,
+        182
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n       Angry       0.35      0.27      0.30       399\n     Disgust       0.09      0.43      0.15        44\n        Fear       0.29      0.20      0.24       410\n       Happy       0.59      0.68      0.63       722\n         Sad       0.36      0.26      0.30       483\n    Surprise       0.41      0.60      0.49       317\n     Neutral       0.42      0.37      0.39       496\n\n    accuracy                           0.42      2871\n   macro avg       0.36      0.40      0.36      2871\nweighted avg       0.42      0.42      0.41      2871\n"
+  },
+  "all_validation_accuracies": {
+    "linear": 0.4162312783002438
+  },
+  "test": {
+    "samples": 7178,
+    "accuracy": 0.4111173028698802,
+    "precision_macro": 0.3515993309857307,
+    "recall_macro": 0.40613810504291664,
+    "f1_macro": 0.3521652030441608,
+    "confusion_matrix": [
+      [
+        248,
+        96,
+        84,
+        177,
+        115,
+        92,
+        146
+      ],
+      [
+        16,
+        58,
+        8,
+        16,
+        6,
+        2,
+        5
+      ],
+      [
+        118,
+        105,
+        165,
+        161,
+        125,
+        196,
+        154
+      ],
+      [
+        106,
+        68,
+        56,
+        1228,
+        127,
+        108,
+        81
+      ],
+      [
+        170,
+        88,
+        127,
+        244,
+        283,
+        113,
+        222
+      ],
+      [
+        54,
+        42,
+        62,
+        89,
+        40,
+        498,
+        46
+      ],
+      [
+        104,
+        79,
+        79,
+        210,
+        132,
+        158,
+        471
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n       Angry       0.30      0.26      0.28       958\n     Disgust       0.11      0.52      0.18       111\n        Fear       0.28      0.16      0.21      1024\n       Happy       0.58      0.69      0.63      1774\n         Sad       0.34      0.23      0.27      1247\n    Surprise       0.43      0.60      0.50       831\n     Neutral       0.42      0.38      0.40      1233\n\n    accuracy                           0.41      7178\n   macro avg       0.35      0.41      0.35      7178\nweighted avg       0.41      0.41      0.40      7178\n"
+  },
+  "feature_length": 900,
+  "note": "LinearSVC C=0.01; RBF SVC not trained in this run"
+}

@@ -33,13 +33,31 @@ def _load_env_file():
         os.environ.setdefault(key.strip(), value.strip())
 
 
+def _normalize_db_url(url):
+    """Select the available PostgreSQL dialect driver (psycopg v3 or psycopg2) automatically."""
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        try:
+            import psycopg  # noqa: F401
+            return "postgresql+psycopg://" + url[len("postgresql://"):]
+        except ImportError:
+            pass
+        try:
+            import psycopg2  # noqa: F401
+            return "postgresql+psycopg2://" + url[len("postgresql://"):]
+        except ImportError:
+            pass
+    return url
+
+
 def get_database_url():
     """Return DATABASE_URL from the environment (or .env), defaulting to local SQLite."""
     if not os.environ.get("DATABASE_URL", "").strip():
         _load_env_file()
     url = os.environ.get("DATABASE_URL", "").strip()
     if url:
-        return url
+        return _normalize_db_url(url)
     return f"sqlite:///{DEFAULT_DB_PATH.as_posix()}"
 
 

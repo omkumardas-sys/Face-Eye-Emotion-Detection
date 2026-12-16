@@ -8,3 +8,5 @@ dataset/train/
 dataset/test/
 models/*.pkl
 models/*.json
+database/*.db
+database/*.sqlite*

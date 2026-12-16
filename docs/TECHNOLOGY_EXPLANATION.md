@@ -12,7 +12,7 @@ Format for each: **What / Why / File / Input / Output / Connects to**
 - What: table library. Why: reads the FER-2013 CSV and checks columns/missing values. File: `dataset_loader.py`. Input: `fer2013.csv`. Output: DataFrame converted to arrays + report. Connects: feeds NumPy arrays to preprocessing.
 
 ## OpenCV
-- What: computer vision library. Why: webcam, image decoding, resizing, histogram equalization, Haar face/eye detection, drawing. Files: `data_preprocessing.py`, `face_detection.py`, `eye_detection.py`, `api/validation.py`, `desktop_app/*`. Input: images/frames. Output: processed images, boxes. Connects: gives face crops to HOG.
+- What: computer vision library. Why: webcam, image decoding, resizing, histogram equalization, Haar face/eye detection, drawing. Files: `backend/data_preprocessing.py`, `backend/face_detection.py`, `backend/eye_detection.py`, `backend/validation.py`, `desktop_app/*`. Input: images/frames. Output: processed images, boxes. Connects: gives face crops to HOG.
 
 ## MediaPipe (optional)
 - What: Google's ML vision toolkit. Why: an alternative, accurate face detector. File: `face_detection.py` (`FaceDetector._try_create_mediapipe`). Input: RGB frame. Output: face boxes. Connects: replaces Haar when installed and compatible; otherwise the code falls back to OpenCV automatically. It works only with older MediaPipe versions that still have `mediapipe.solutions`.
@@ -36,19 +36,16 @@ Format for each: **What / Why / File / Input / Output / Connects to**
 - What: public dataset of about 35,887 48x48 grayscale faces in 7 expressions. Why: labeled data to train the SVM. File: `dataset/` (you add it), `dataset_loader.py`. Input: CSV/folders. Output: images + labels. Note: labels are noisy and accuracy of classic HOG+SVM is modest; report only your real measured numbers.
 
 ## FastAPI
-- What: Python web framework. Why: provides `/api/health`, `/api/emotions`, `/api/predict` and serves the frontend. Files: `api/main.py`, `api/routes.py`. Input: HTTP requests. Output: JSON. Connects: calls `emotion_prediction.py`. Note: FastAPI itself depends on Pydantic internally; our code does not import or write any Pydantic model and uses `api/validation.py` for manual checks.
+- What: Python web framework. Why: provides the standalone REST API (`/api/health`, `/api/emotions`, `/api/predict`, `/api/history`, `/api/stats`) with CORS for the separate frontend. Files: `backend/main.py`, `backend/routes.py`. Input: HTTP requests. Output: JSON. Connects: calls `backend/emotion_prediction.py` and `database/repository.py`. Note: FastAPI itself depends on Pydantic internally; our code does not import or write any Pydantic model and uses `backend/validation.py` for manual checks.
 
 ## Hypercorn
-- What: ASGI server. Why: runs the FastAPI app (instead of Uvicorn). Command: `hypercorn api.main:app --reload`. Input: network requests. Output: passes them to FastAPI.
+- What: ASGI server. Why: runs the standalone FastAPI backend (instead of Uvicorn). Command: `hypercorn backend.main:app --reload` or `python -m backend.server`. Input: network requests. Output: passes them to FastAPI.
 
-## HTML
-- What: page structure. File: `frontend/index.html`. Output: video area, buttons, status badges.
+## SQLAlchemy (Database Layer)
+- What: Python ORM and database toolkit. Why: separates persistence (`database/`) from backend API logic and supports SQLite by default plus MySQL/PostgreSQL via `DATABASE_URL`. Files: `database/config.py`, `database/models.py`, `database/repository.py`, `database/init_db.py`. Input: detection summary metadata. Output: `detection_logs` rows and aggregate stats.
 
-## CSS
-- What: styling and responsive layout. File: `frontend/style.css`.
-
-## JavaScript
-- What: browser programming. File: `frontend/script.js`. Controls camera, timer, requests and result display.
+## HTML / CSS / JavaScript (Standalone Frontend)
+- What: browser dashboard served separately on port `3000` (`python -m frontend.server`). Files: `frontend/index.html`, `frontend/style.css`, `frontend/config.js`, `frontend/script.js`. Output: webcam view, expression display, and database history/stats.
 
 ## Browser Webcam API (WebRTC getUserMedia)
 - What: browser API to access the camera after permission. File: `script.js` (`startCamera`). Input: user permission. Output: a video stream shown in `<video>`. Works on `http://127.0.0.1` / `localhost` or HTTPS only.

@@ -1,6 +1,6 @@
 """
 Technology : Manual Python validation (no Pydantic models)
-File       : api/validation.py
+File       : backend/validation.py
 Purpose    : Check uploaded files and read settings from environment variables.
 
 Every check raises ValidationError(status_code, message); the route turns it into JSON.

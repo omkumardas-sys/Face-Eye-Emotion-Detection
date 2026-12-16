@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Technology: HTML. Purpose: page structure of the expression recognition dashboard. -->
+<!-- Technology: HTML. Purpose: standalone frontend dashboard calling the separate backend API. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -9,51 +9,126 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Facial Expression Recognition</h1>
-    <span id="apiStatus" class="badge badge-off">API: checking...</span>
+    <div>
+      <h1>Facial Expression Recognition</h1>
+      <p class="subtitle">Standalone Frontend &rarr; Backend API &rarr; Database</p>
+    </div>
+    <div class="status-pills">
+      <span id="apiStatus" class="badge badge-off">API: checking...</span>
+      <span id="dbStatus" class="badge badge-off">DB: checking...</span>
+    </div>
   </header>
 
-  <main class="layout">
-    <section class="card video-card">
-      <div class="video-wrap">
-        <video id="video" autoplay playsinline muted></video>
-        <canvas id="overlay"></canvas>
-        <div id="placeholder" class="placeholder">Camera is off</div>
-      </div>
-      <div class="controls">
-        <button id="startCamera">Start Camera</button>
-        <button id="stopCamera" disabled>Stop Camera</button>
-        <button id="startDetection" disabled class="primary">Start Detection</button>
-        <button id="stopDetection" disabled>Stop Detection</button>
-      </div>
-      <div class="settings">
-        <label for="interval">Frame interval</label>
-        <select id="interval">
-          <option value="300">300 ms</option>
-          <option value="500" selected>500 ms</option>
-          <option value="1000">1000 ms</option>
-          <option value="2000">2000 ms</option>
-        </select>
-      </div>
-      <p id="error" class="error" role="alert" hidden></p>
+  <main class="container">
+    <section class="layout">
+      <section class="card video-card">
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="placeholder" class="placeholder">Camera is off</div>
+        </div>
+        <div class="controls">
+          <button id="startCamera">Start Camera</button>
+          <button id="stopCamera" disabled>Stop Camera</button>
+          <button id="startDetection" disabled class="primary">Start Detection</button>
+          <button id="stopDetection" disabled>Stop Detection</button>
+        </div>
+        <div class="settings">
+          <label for="interval">Frame interval</label>
+          <select id="interval">
+            <option value="300">300 ms</option>
+            <option value="500" selected>500 ms</option>
+            <option value="1000">1000 ms</option>
+            <option value="2000">2000 ms</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="saveToDb" checked>
+            Save results to database
+          </label>
+        </div>
+        <div class="api-bar">
+          <label for="apiUrlInput">Backend URL</label>
+          <input id="apiUrlInput" type="url" placeholder="http://127.0.0.1:8000">
+          <button id="applyApiUrl" type="button">Connect</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <aside class="card result-card">
+        <h2>Detected expression</h2>
+        <div id="emotion" class="emotion">-</div>
+        <ul class="status-list">
+          <li>Face detection <span id="faceStatus" class="badge badge-off">Not detected</span></li>
+          <li>Eye detection <span id="eyeStatus" class="badge badge-off">Not detected</span></li>
+          <li>Detection <span id="detectStatus" class="badge badge-off">Stopped</span></li>
+        </ul>
+        <p class="note">
+          This system estimates a <strong>visible facial expression</strong> from the face image.
+          Frames are processed in memory by the backend API and never saved; only detection
+          summary metadata is stored in the database.
+        </p>
+      </aside>
     </section>
 
-    <aside class="card result-card">
-      <h2>Detected expression</h2>
-      <div id="emotion" class="emotion">-</div>
-      <ul class="status-list">
-        <li>Face detection <span id="faceStatus" class="badge badge-off">Not detected</span></li>
-        <li>Eye detection <span id="eyeStatus" class="badge badge-off">Not detected</span></li>
-        <li>Detection <span id="detectStatus" class="badge badge-off">Stopped</span></li>
-      </ul>
-      <p class="note">
-        This system estimates a <strong>visible facial expression</strong> from the face image.
-        It does not know your real thoughts or feelings. Frames are sent only to your own
-        local server, processed in memory and never saved.
-      </p>
-    </aside>
+    <section class="card history-card">
+      <div class="history-header">
+        <div>
+          <h2>Database History &amp; Analytics</h2>
+          <p class="subtitle">Persisted detection metadata from the separate database service</p>
+        </div>
+        <div class="history-actions">
+          <select id="historyFilter" aria-label="Filter by emotion">
+            <option value="">All emotions</option>
+            <option value="Angry">Angry</option>
+            <option value="Disgust">Disgust</option>
+            <option value="Fear">Fear</option>
+            <option value="Happy">Happy</option>
+            <option value="Sad">Sad</option>
+            <option value="Surprise">Surprise</option>
+            <option value="Neutral">Neutral</option>
+          </select>
+          <button id="refreshHistory" type="button">Refresh</button>
+          <button id="clearHistory" type="button" class="danger">Clear History</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Total predictions</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Faces detected</span>
+          <strong id="statFaces" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">No face</span>
+          <strong id="statNoFace" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div id="emotionBreakdown" class="breakdown"></div>
+
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Emotion</th>
+              <th>Faces</th>
+              <th>Eyes</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="5" class="empty-cell">No detection history yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
